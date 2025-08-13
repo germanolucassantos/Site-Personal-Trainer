@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucas - Personal Trainer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e60000;
+            --secondary: #000;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --section-padding: 80px 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #c40000;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        /* Header */
+        .header {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .slogan {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            background: rgba(230, 0, 0, 0.8);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Ícones flutuantes */
+        .floating-icons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .floating-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-icon {
+            background: #25D366;
+        }
+
+        .instagram-icon {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .floating-icons a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Serviços */
+        .services {
+            padding: var(--section-padding);
+        }
+
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .service-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Sobre */
+        .about {
+            padding: var(--section-padding);
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Métodos */
+        .methods {
+            padding: var(--section-padding);
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .method-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .method-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .method-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .method-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .method-card:hover .method-image img {
+            transform: scale(1.1);
+        }
+
+        .method-content {
+            padding: 25px;
+        }
+
+        .method-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .method-content p {
+            color: var(--gray);
+        }
+
+        /* Depoimentos */
+        .testimonials {
+            padding: var(--section-padding);
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1519505907962-0a6cb0167c73?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .testimonials-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 40px 30px;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .testimonial-card::before {
+            content: "";
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .client-name {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* Contato */
+        .contact {
+            padding: var(--section-padding);
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .contact-info p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-details p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .contact-details i {
+            color: var(--primary);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            min-width: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .contact-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 70px 0 0;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .footer-logo h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo p {
+            color: var(--gray);
+        }
+
+        .footer-links {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .copyright a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .slogan {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 30px;
+                display: inline-block;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .floating-icons {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .floating-icons a {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .floating-icons {
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ícones flutuantes -->
+    <div class="floating-icons">
+        <a href="https://wa.me/5511999999999" target="_blank" class="whatsapp-icon">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://instagram.com/powerfit" target="_blank" class="instagram-icon">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="slogan">AUMENTE SUA MASSA MUSCULAR & FORÇA</div>
+        <div class="container">
+            <h1>TUDO O QUE VOCÊ PRECISA PARA ESCULPIR SEU CORPO</h1>
+            <a href="#contact" class="btn">COMEÇAR AGORA</a>
+        </div>
+    </header>
+
+    <!-- Serviços -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">MEUS SERVIÇOS</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>TREINO PERSONALIZADO</h3>
+                    <p>Sessões individuais focadas em seus objetivos específicos com acompanhamento integral.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>PLANO NUTRICIONAL</h3>
+                    <p>Orientação alimentar personalizada para maximizar seus resultados e performance.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>ACOMPANHAMENTO ONLINE</h3>
+                    <p>Suporte contínuo via aplicativo com ajustes de treino e dieta semanais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Personal Trainer">
+                </div>
+                <div class="about-text">
+                    <h2>MAXIMIZE SEU POTENCIAL</h2>
+                    <p>Com mais de 10 anos de experiência no mundo do fisiculturismo e treinamento personalizado, eu ajudo meus clientes a alcançarem seus objetivos de forma eficiente e sustentável.</p>
+                    <p>Minha metodologia combina ciência do exercício, nutrição estratégica e acompanhamento constante para garantir que você atinja o corpo que sempre sonhou.</p>
+                    <p>Meu foco é no desenvolvimento muscular, força e definição, adaptando cada treino às suas necessidades e capacidades.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Métodos -->
+    <section class="methods" id="methods">
+        <div class="container">
+            <h2 class="section-title">METODOLOGIA</h2>
+            <div class="methods-grid">
+                <div class="method-card">
+                    <div class="method-image">
+                        <img src="./imagens/treino-1.jpg" alt="Hipertrofia">
+                    </div>
+                    <div class="method-content">
+                        <h3>HIPERTROFIA AVANÇADA</h3>
+                        <p>Técnicas comprovadas para maximizar o ganho de massa muscular com base na ciência do esporte.</p>
+                    </div>
+                </div>
+                <div class="method-card">
+                    <div class="method-image">
+                        <img src="imagens/força.jpg" alt="Força">
+                    </div>
+                    <div class="method-content">
+                        <h3>DESENVOLVIMENTO DE FORÇA</h3>
+                        <p>Programas progressivos para aumentar sua capacidade máxima de força e potência muscular.</p>
+                    </div>
+                </div>
+                <div class="method-card">
+                    <div class="method-image">
+                        <img src="imagens/plano alimentar.jpg" alt="Nutrição">
+                    </div>
+                    <div class="method-content">
+                        <h3>NUTRIÇÃO ESTRATÉGICA</h3>
+                        <p>Planos alimentares personalizados para otimizar seus resultados e acelerar sua recuperação.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">DEPOIMENTOS</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Em 6 meses de treino com o PowerFit, consegui ganhar 12kg de massa muscular e reduzir meu percentual de gordura pela metade. Os resultados superaram minhas expectativas!"</p>
+                    <div class="client-name">CARLOS SILVA</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"A metodologia de treino e a atenção aos detalhes fizeram toda a diferença no meu desenvolvimento físico. Finalmente consegui o shape que sempre sonhei!"</p>
+                    <div class="client-name">FERNANDA OLIVEIRA</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"O acompanhamento nutricional foi essencial para eu atingir meus objetivos. Ganhei massa muscular sem aumentar a gordura corporal, algo que nunca tinha conseguido antes."</p>
+                    <div class="client-name">RODRIGO SANTOS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">CONTATO</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>VAMOS CONVERSAR SOBRE SEUS OBJETIVOS</h3>
+                    <p>Estou disponível para atendimento presencial na academia PowerFit ou online via plataforma exclusiva.</p>
+                    
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 - São Paulo/SP</p>
+                        <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                        <p><i class="fas fa-envelope"></i> contato@lucas.com.br</p>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://wa.me/5511999999999" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://instagram.com/powerfit" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/powerfit" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="contact-image">
+                    <img src="imagens/treino.jpg" alt="Contato">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>LUCAS</h2>
+                    <p>Personal Trainer Especializado</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#services">Serviços</a>
+                    <a href="#about">Sobre</a>
+                    <a href="#methods">Metodologia</a>
+                    <a href="#testimonials">Depoimentos</a>
+                    <a href="#contact">Contato</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 LUCAS PERSONAL TRAINER. TODOS OS DIREITOS RESERVADOS.</p>
+                <p>Desenvolvido por <a href="#" target="_blank">lucas.com.br</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navegação suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efeito de animação ao scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service-card, .method-card, .testimonial-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.backgroundPositionY = -window.scrollY/2 + 'px';
+            }
+        });
+    </script>
+</body>
+</html>
